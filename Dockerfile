@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Atmosphere-Rebuild-Time: 2024-06-25T22:49:25Z
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2025.1@sha256:2bcb980333c74d3fd8d9a792fb623f610109a2f702dfa115f950523fddc8db28 AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2025.1@sha256:b07ab80cc43bf9ba84c9c5ce3a4f826f63b5231ee1f6e00e2f1c71aef154dd8f AS build
 RUN <<EOF bash -xe
 uv pip install \
     --constraint /upper-constraints.txt \
@@ -21,7 +21,7 @@ uv pip install \
         tap-as-a-service
 EOF
 
-FROM ghcr.io/vexxhost/python-base:2025.1@sha256:1e45175c6bf4f34d8ca5c3b7562645bf0cbcba230a5b4f0bbf4adaf69ed4deaa
+FROM ghcr.io/vexxhost/python-base:2025.1@sha256:8a2129cbda4db49a2c3a7fc7e4648aba77c52eb78f9c5a4b33fa29a01376d406
 COPY --from=build --link /var/lib/openstack /var/lib/openstack
 
 # NOTE(mnaser): The Magnum client relies on the SHELL environment variable
