@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Atmosphere-Rebuild-Time: 2025-10-14T10:18:12Z
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2025.2@sha256:f2599e7acf1c48ef7613b7e2b615fe5ecdb2e2f2c9d10d0d6be505e8cf02fbd7 AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2025.2@sha256:4d3a659fe2ff6c1e126549b5971b4665fccab67f8feabf7a66eb67844d247deb AS build
 RUN <<EOF bash -xe
 uv pip install \
     --constraint /upper-constraints.txt \
