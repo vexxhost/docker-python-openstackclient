@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Atmosphere-Rebuild-Time: 2024-06-26T17:38:39Z
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2024.1@sha256:e9cb6b22177102b25f52c1c942bc2330c638c447069b907b18078f202ed45d41 AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2024.1@sha256:163856d97e19fb6939558fbc2d19a83d8b4fece603d6ed868ef89819460dcf5c AS build
 RUN <<EOF bash -xe
 uv pip install \
     --constraint /upper-constraints.txt \
@@ -20,7 +20,7 @@ uv pip install \
         python-swiftclient
 EOF
 
-FROM ghcr.io/vexxhost/python-base:2024.1@sha256:4262758e69a5859f8687128307f94dd3f299e67a06ff3a2d1a2660f42ed35b06
+FROM ghcr.io/vexxhost/python-base:2024.1@sha256:10ecb23dc4c0d8c99c1593a7114a707b213ba3eb374c84e117ee845c91383348
 COPY --from=build --link /var/lib/openstack /var/lib/openstack
 
 # NOTE(mnaser): The Magnum client relies on the SHELL environment variable
