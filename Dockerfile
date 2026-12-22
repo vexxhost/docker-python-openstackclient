@@ -21,7 +21,7 @@ uv pip install \
         tap-as-a-service
 EOF
 
-FROM ghcr.io/vexxhost/python-base:2025.1@sha256:6ba0ad2fbb1a60fce1867e5c389bc1f12a2647d3fdd008e5eb7351f8ad9fbec4
+FROM ghcr.io/vexxhost/python-base:2025.1@sha256:416c872f7235ca048015519f73503c66a83ed54b94954e8abeb67e419c9bbff4
 COPY --from=build --link /var/lib/openstack /var/lib/openstack
 
 # NOTE(mnaser): The Magnum client relies on the SHELL environment variable
