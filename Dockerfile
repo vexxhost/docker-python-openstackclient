@@ -20,7 +20,7 @@ uv pip install \
         python-swiftclient
 EOF
 
-FROM ghcr.io/vexxhost/python-base:2024.2@sha256:03da21a9c63df7633ae7d818ba076a4c2d6145ca11cfe33383ec840aa45d9b01
+FROM ghcr.io/vexxhost/python-base:2024.2@sha256:1ab5b26aa47d0469f4bb4c9c2c3645e2cb749a46f561334d4076291a3dd906af
 COPY --from=build --link /var/lib/openstack /var/lib/openstack
 
 # NOTE(mnaser): The Magnum client relies on the SHELL environment variable
